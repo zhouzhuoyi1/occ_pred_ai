@@ -1,0 +1,985 @@
+{
+  "features": [
+    {
+      "sequence_name": "real_1152_seq",
+      "sequence_column": "real_1152_seq",
+      "sequence_length": 1152,
+      "sequence_delim": ";",
+      "attribute_delim": "//",
+      "sequence_table": "item",
+      "sequence_pk": "user:real_1152_seq",
+      "features": [
+        {
+          "feature_name": "hotel_id",
+          "feature_type": "id_feature",
+          "value_type": "Double",
+          "expression": "item:hotel_id",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "real_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "event_unix_time",
+          "feature_type": "slice_feature",
+          "value_type": "int32",
+          "expression": [
+            "item:event_unix_time"
+          ],
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "group": "real_1152_seq_feature",
+          "slice": ":",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_rt",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day_rt",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "real_1152_seq_feature",
+          "stub_type": true
+        }
+      ],
+      "default_value": "0"
+    },
+    {
+      "sequence_name": "snap_1152_seq",
+      "sequence_column": "snap_1152_seq",
+      "sequence_length": 1152,
+      "sequence_delim": ";",
+      "attribute_delim": "//",
+      "sequence_table": "item",
+      "sequence_pk": "user:snap_1152_seq",
+      "features": [
+        {
+          "feature_name": "hotel_id",
+          "feature_type": "id_feature",
+          "value_type": "Double",
+          "expression": "item:hotel_id",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "event_unix_time",
+          "feature_type": "slice_feature",
+          "value_type": "int32",
+          "expression": [
+            "item:event_unix_time"
+          ],
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "group": "snap_1152_seq_feature",
+          "slice": ":",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_count",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_count",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_large_order",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day_large_order",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_small_order",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day_small_order",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_not_ota",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day_not_ota",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_remain_count",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day_remain_count",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_remain_avg",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:room_day_remain_avg",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_low_remain",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day_low_remain",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_base_remain",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day_base_remain",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_amount",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:room_amount",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_amount_not_ota",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:room_amount_not_ota",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "base_price",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:base_price",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_count_area",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:room_count_area",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_area",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:room_day_area",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_not_ota_area",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:room_day_not_ota_area",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_amount_area",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:room_amount_area",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_amount_not_ota_area",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:room_amount_not_ota_area",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "base_price_avg_compet",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:base_price_avg_compet",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "exposure_uv",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:exposure_uv",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "click_uv",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:click_uv",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "exposure_order_prob",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:exposure_order_prob",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "click_order_prob",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:click_order_prob",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "base_price_avg_area_grade",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:base_price_avg_area_grade",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        }
+      ],
+      "default_value": "0"
+    },
+    {
+      "feature_name": "request_time",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:window_time",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "today_start_ts",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:day_time",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "3d_ago_start_ts_tmp",
+      "feature_type": "expr_feature",
+      "expression": "today_start_ts - 86400 * 3",
+      "variables": [
+        "feature:today_start_ts"
+      ],
+      "default_value": "1",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+    {
+      "feature_name": "3d_ago_start_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:3d_ago_start_ts_tmp"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_event_unix_time_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time"
+      ],
+      "stub_type": true,
+      "value_type": "int32"
+    },
+    {
+      "feature_name": "snap_event_unix_time_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_1152_seq__event_unix_time"
+      ],
+      "stub_type": true,
+      "value_type": "int32"
+    },
+    {
+      "feature_name": "room_day_rt_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_event_unix_time_seq",
+        "feature:real_1152_seq__room_day_rt",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_count_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_event_unix_time_seq",
+        "feature:snap_1152_seq__room_count",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "base_price_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_event_unix_time_seq",
+        "feature:snap_1152_seq__base_price",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "base_price_avg_compet_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_event_unix_time_seq",
+        "feature:snap_1152_seq__base_price_avg_compet",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "base_price_avg_area_grade_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_event_unix_time_seq",
+        "feature:snap_1152_seq__base_price_avg_area_grade",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_count",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:room_count_seq"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_seq",
+      "feature_type": "expr_feature",
+      "expression": "room_day_rt_seq/room_count",
+      "value_type": "float",
+      "variables": [
+        "feature:room_day_rt_seq",
+        "feature:room_count"
+      ],
+      "stub_type": true
+    },
+    {
+      "feature_name": "otb_occ",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_seq"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+
+
+    {
+      "feature_name": "tmp_4h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:request_time",
+        "const:14400"
+      ],
+      "output_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "4h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:tmp_4h_ago_ts"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_day_rt_seq_p4h",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_event_unix_time_seq",
+        "feature:real_1152_seq__room_day_rt",
+        "feature:3d_ago_start_ts",
+        "feature:4h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_seq_p4h",
+      "feature_type": "expr_feature",
+      "expression": "room_day_rt_seq_p4h/room_count",
+      "value_type": "float",
+      "variables": [
+        "feature:room_day_rt_seq_p4h",
+        "feature:room_count"
+      ],
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_p4h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_seq_p4h"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "pick_up_4h",
+      "feature_type": "expr_feature",
+      "expression": "otb_occ - occ_cur_htl_p4h",
+      "value_type": "float",
+      "variables": [
+        "feature:otb_occ",
+        "feature:occ_cur_htl_p4h"
+      ],
+      "default_value": "",
+      "value_dimension": 1
+    },
+
+
+    {
+      "feature_name": "tmp_24h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:request_time",
+        "const:86400"
+      ],
+      "output_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "24h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:tmp_24h_ago_ts"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_day_rt_seq_p24h",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_event_unix_time_seq",
+        "feature:real_1152_seq__room_day_rt",
+        "feature:3d_ago_start_ts",
+        "feature:24h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_seq_p24h",
+      "feature_type": "expr_feature",
+      "expression": "room_day_rt_seq_p24h/room_count",
+      "value_type": "float",
+      "variables": [
+        "feature:room_day_rt_seq_p24h",
+        "feature:room_count"
+      ],
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_p24h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_seq_p24h"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "pick_up_24h",
+      "feature_type": "expr_feature",
+      "expression": "otb_occ - occ_cur_htl_p24h",
+      "value_type": "float",
+      "variables": [
+        "feature:otb_occ",
+        "feature:occ_cur_htl_p24h"
+      ],
+      "default_value": "",
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "tmp_8h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:request_time",
+        "const:28800"
+      ],
+      "output_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "8h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:tmp_8h_ago_ts"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_day_rt_seq_p8h",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_event_unix_time_seq",
+        "feature:real_1152_seq__room_day_rt",
+        "feature:3d_ago_start_ts",
+        "feature:8h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_seq_p8h",
+      "feature_type": "expr_feature",
+      "expression": "room_day_rt_seq_p8h/room_count",
+      "value_type": "float",
+      "variables": [
+        "feature:room_day_rt_seq_p8h",
+        "feature:room_count"
+      ],
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_p8h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_seq_p8h"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "pick_up_8h",
+      "feature_type": "expr_feature",
+      "expression": "otb_occ - occ_cur_htl_p8h",
+      "value_type": "float",
+      "variables": [
+        "feature:otb_occ",
+        "feature:occ_cur_htl_p8h"
+      ],
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "tmp_12h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:request_time",
+        "const:43200"
+      ],
+      "output_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "12h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:tmp_12h_ago_ts"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_day_rt_seq_p12h",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_event_unix_time_seq",
+        "feature:real_1152_seq__room_day_rt",
+        "feature:3d_ago_start_ts",
+        "feature:12h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_seq_p12h",
+      "feature_type": "expr_feature",
+      "expression": "room_day_rt_seq_p12h/room_count",
+      "value_type": "float",
+      "variables": [
+        "feature:room_day_rt_seq_p12h",
+        "feature:room_count"
+      ],
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_p12h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_seq_p12h"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "pick_up_12h",
+      "feature_type": "expr_feature",
+      "expression": "otb_occ - occ_cur_htl_p12h",
+      "value_type": "float",
+      "variables": [
+        "feature:otb_occ",
+        "feature:occ_cur_htl_p12h"
+      ],
+      "default_value": "",
+      "value_dimension": 1
+    },
+
+
+    {
+      "feature_name": "price",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:base_price_seq"
+      ],
+      "value_type": "float",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "compete_price",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:base_price_avg_compet_seq"
+      ],
+      "value_type": "float",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "area_grade_price",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:base_price_avg_area_grade_seq"
+      ],
+      "value_type": "float",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "ly_price",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:mktprice_1y_htl_lstyr_ldh",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "lw_pick_up_4h",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:occ_4h_htl_dow_ldh_pickup",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "ly_pick_up_4h",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:occ_4h_htl_lstyr_ldh_pickup",
+      "default_value": "",
+      "value_dimension": 1
+    },
+
+
+    {
+      "feature_name": "lw_pick_up_24h",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:occ_1d_htl_dow_ldh_pickup",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "ly_pick_up_24h",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:occ_1d_htl_lstyr_ldh_pickup",
+      "default_value": "",
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "ly_otb_occ",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:occ_1y_htl_lstyr_ldh",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "lw_occ",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:occ_1w_htl_dow",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "lw_price",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:mktprice_1w_htl_dow_ldh",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "l4w_price",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:mktprice_4w_htl_dow_ldh",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "ly_occ",
+      "feature_type": "raw_feature",
+      "value_type": "float",
+      "expression": "item:occ_1y_htl_lstyr",
+      "default_value": "",
+      "value_dimension": 1
+    }
+  ],
+  "input_alias": {
+    "batch_value_seq_ts_tmp": "snap_event_unix_time_seq",
+    "real_time_seq_ts_tmp": "rt_event_unix_time_seq"
+  }
+}

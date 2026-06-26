@@ -1,0 +1,14 @@
+{
+  "name": "xgb_train_v160507.py",
+  "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/xgb_train_v160507.py",
+  "resourceId": "8419957717479560697",
+  "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260509153643_3ea78165b5484e36960a64c19bea6433.py",
+  "fileSize": 29764,
+  "datasource": {
+    "name": "algo_workspace_stand",
+    "type": "odps"
+  },
+  "type": "PYTHON",
+  "sourceType": "LOCAL",
+  "note": "正文存于 DataWorks 内部 OSS (system_dw_uad)，当前 AK 无权读取。需主账号或有权限的 AK 通过 OSS GetObject 下载 ossKey 指向的对象。"
+}

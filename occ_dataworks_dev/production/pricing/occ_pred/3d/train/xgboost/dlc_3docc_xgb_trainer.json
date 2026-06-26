@@ -1,0 +1,54 @@
+dlc submit pytorchjob \
+    --name=xgboost_train_${today_dt} \
+    --command='
+#!/bin/bash
+today_dt=${today_dt}
+p1d=${p1d}
+p2d=${p2d}
+p57d=${p57d}
+
+echo $today_dt
+echo $p1d
+
+cd /mnt/data/3docc_xgb_train/${today_dt}
+ls -la
+
+
+# 启动进程1
+python xgb_train_v160421.py \
+    --data_root /mnt/sample/ads_pricing_sample_hotel_seq_feat_96h_cross72h_d_fg_oss \
+    --train_start_date ${p57d} \
+    --train_end_date ${p1d} \
+    --val_date ${p1d} \
+    --cur_remain_hour_min 1 \
+    --cur_remain_hour_max 24 
+
+# 启动进程2
+python xgb_train_v160421.py \
+    --data_root /mnt/sample/ads_pricing_sample_hotel_seq_feat_96h_cross72h_d_fg_oss \
+    --train_start_date ${p57d} \
+    --train_end_date ${p1d} \
+    --val_date ${p1d} \
+    --cur_remain_hour_min 25 \
+    --cur_remain_hour_max 48
+
+# 启动进程3
+python xgb_train_v160421.py \
+    --data_root /mnt/sample/ads_pricing_sample_hotel_seq_feat_96h_cross72h_d_fg_oss \
+    --train_start_date ${p57d} \
+    --train_end_date ${p1d} \
+    --val_date ${p1d} \
+    --cur_remain_hour_min 49 \
+    --cur_remain_hour_max 72
+
+mkdir -p /mnt/price_v2/model/xgboost/${today_dt}
+cp /mnt/data/3docc_xgb_train/${today_dt}/models/* /mnt/price_v2/model/xgboost/${today_dt}/
+    ' \
+    --data_source_uris=oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/external_table/::/mnt/sample/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_v2/occ/::/mnt/price_v2/ \
+    --thirdparty_libs="xgboost==3.1.2" \
+    --tags="CloneFromJobID=dlccuhngqs1we3e4" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-cpu-py311-ubuntu22.04 \
+    --worker_spec=ecs.r9i.12xlarge 

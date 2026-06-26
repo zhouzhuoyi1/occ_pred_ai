@@ -1,0 +1,14 @@
+{
+  "name": "price_pred_occ_3d_metrics_v2_offline.json",
+  "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/service/price_pred_occ_3d_metrics_v2_offline.json",
+  "resourceId": "7369312915444697150",
+  "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260603170456_5b0bd015d8884e1fa3cd66f8d22d2e19.json",
+  "fileSize": 30123,
+  "datasource": {
+    "name": "algo_workspace_stand",
+    "type": "odps"
+  },
+  "type": "FILE",
+  "sourceType": "LOCAL",
+  "note": "正文存于 DataWorks 内部 OSS (system_dw_uad)，当前 AK 无权读取。需主账号或有权限的 AK 通过 OSS GetObject 下载 ossKey 指向的对象。"
+}

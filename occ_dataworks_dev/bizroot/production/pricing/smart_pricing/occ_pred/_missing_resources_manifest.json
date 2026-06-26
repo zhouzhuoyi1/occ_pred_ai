@@ -1,0 +1,68 @@
+[
+  {
+    "name": "pred_final.py",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/hotel/predict_hotel_occ_train_v1/pred_final.py",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/208949265170682922/20260616095712_2d901781f9d7460b926ebd18023ecddd/pred_final.py",
+    "fileSize": 3832
+  },
+  {
+    "name": "config.yaml",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/hotel/predict_hotel_occ_train_v1/config.yaml",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/208949265170682922/20260616093410_fe4f7199fe7942ca87dff4f32e91626c/config.yaml",
+    "fileSize": 555
+  },
+  {
+    "name": "train_final.py",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/hotel/predict_hotel_occ_train_v1/train_final.py",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/208949265170682922/20260616093339_4fdaa2f216cc4ef2a89e3fa8ec2540c0/train_final.py",
+    "fileSize": 5607
+  },
+  {
+    "name": "price_pred_occ_3d_metrics_v2_offline.json",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/service/price_pred_occ_3d_metrics_v2_offline.json",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260603170456_5b0bd015d8884e1fa3cd66f8d22d2e19.json",
+    "fileSize": 30123
+  },
+  {
+    "name": "chronos2_finetune_v4.py",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/chronos/chronos2_finetune_v4.py",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260509151136_872673dd612d4ce68b92b6d7a17d4f67.py",
+    "fileSize": 31611
+  },
+  {
+    "name": "xgb_compare_v160427.py",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/xgb_compare_v160427.py",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260427111451_31307b7f1067476fb01f20943d4510da.py",
+    "fileSize": 30393
+  },
+  {
+    "name": "xgb_train_v160507.py",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/xgb_train_v160507.py",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260509153643_3ea78165b5484e36960a64c19bea6433.py",
+    "fileSize": 29764
+  },
+  {
+    "name": "xgb_pred_v160507.py",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/xgb_pred_v160507.py",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260509163306_60e6e7b56d7441ddac259744abe67cf1.py",
+    "fileSize": 35275
+  },
+  {
+    "name": "v004_fg_config.json",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/fg_dev/v004_fg_config.json",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260417094428_0c21e7684d89466cb85373628dcf90cb.json",
+    "fileSize": 91500
+  },
+  {
+    "name": "v003_fg_config_clear.json",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/fg_dev/v003_fg_config_clear.json",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260414182633_20ee91c57cb64455a36514c1512b1d7e.json",
+    "fileSize": 83829
+  },
+  {
+    "name": "v002_fg_config_clear.json",
+    "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/fg_dev/v002_fg_config_clear.json",
+    "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260414092524_191796b4d75b4a7faee0197df8c3dfc0.json",
+    "fileSize": 45072
+  }
+]

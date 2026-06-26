@@ -1,0 +1,81 @@
+dlc submit pytorchjob \
+    --name=xgboost_train_${today_dt} \
+    --command='
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ========== 参数校验 ==========
+today_dt=${today_dt}
+p1d=${p1d}
+p2d=${p2d}
+p120d=${p120d}
+
+echo "today_dt=${today_dt}"
+echo "p1d=${p1d}"
+echo "p2d=${p2d}"
+echo "p120d=${p120d}"
+
+# ========== 路径 ==========
+root_path="/mnt/data/3docc_xgb_train_v0527/${today_dt}"
+model_dst="/mnt/price_v3/model/xgboost/${today_dt}"
+
+if [ ! -d "${root_path}" ]; then
+  echo "ERROR: root_path not exists: ${root_path}" >&2
+  exit 1
+fi
+
+cd "${root_path}"
+echo "PWD: $(pwd)"
+ls -la
+
+# ========== 并行训练函数 ==========
+train() {
+  local hr_min=$1 hr_max=$2
+
+  echo "===== XGB TRAIN ${hr_min}-${hr_max} ====="
+
+  python xgb_train_v160527.py \
+    --data_root /mnt/sample/ads_pricing_sample_hotel_seq_feat_96h_cross72h_d_fg_oss_v2 \
+    --train_start_date "${p120d}" \
+    --train_end_date "${p1d}" \
+    --val_date "${p1d}" \
+    --cur_remain_hour_min "${hr_min}" \
+    --cur_remain_hour_max "${hr_max}"
+}
+
+train 49  72
+train 25  48
+train 1   24
+
+# ========== 等待全部完成 ==========
+wait
+
+echo "All training finished."
+
+# ========== 拷贝模型 ==========
+src="${root_path}/models"
+
+if [ ! -d "${src}" ]; then
+  echo "ERROR: models directory not found: ${src}" >&2
+  exit 1
+fi
+
+if [ -z "$(ls -A "${src}")" ]; then
+  echo "ERROR: no model files found in ${src}" >&2
+  exit 1
+fi
+
+mkdir -p "${model_dst}"
+cp -r "${src}"/* "${model_dst}"/
+
+echo "Model copied to ${model_dst}"
+echo "DONE"
+    ' \
+    --data_source_uris=oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/external_table/::/mnt/sample/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_v3/occ/::/mnt/price_v3/ \
+    --thirdparty_libs="xgboost==3.1.2" \
+    --tags="CloneFromJobID=dlccuhngqs1we3e4" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-cpu-py311-ubuntu22.04 \
+    --worker_spec=ecs.r9i.12xlarge

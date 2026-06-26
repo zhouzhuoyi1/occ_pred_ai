@@ -1,0 +1,48 @@
+dlc submit pytorchjob \
+    --name=xgboost_pred_${today_dt} \
+    --command='
+#!/bin/bash
+today_dt=${today_dt}
+p1d_dt=${p1d_dt}
+p2d_dt=${p2d_dt}
+
+p1d=${p1d}
+p2d=${p2d}
+
+echo $today_dt
+echo $p1d_dt
+echo $p2d_dt
+
+
+#举例：今天是23号
+#昨天训练的模型路径为{昨天}的日期（22号，new_dt），模型的训练数据截止为前天（21号）的数据。
+#对比online模型（online_dt）和昨天训练的模型：用{昨天}pt的样本数据验证对比
+
+model_oss_root="/mnt/data/3docc_xgb_train"
+
+online_dt=$(tail -1 ${model_oss_root}/online_dt.txt | tr -d '\n')
+new_dt=${p1d_dt}
+pred_date=${p1d}
+echo "online_dt:$online_dt"
+echo "new_dt:$new_dt"
+echo "pred_date:$pred_date"
+
+
+cd ${model_oss_root}/${p1d_dt}
+
+python xgb_compare_v160427.py \
+    --data_root /mnt/sample/ads_pricing_sample_hotel_seq_feat_96h_cross72h_d_fg_oss \
+    --old_model_dir ${model_oss_root}/${online_dt}/models \
+    --new_model_dir ${model_oss_root}/${new_dt}/models \
+    --train_start_date ${pred_date} \
+    --train_end_date ${pred_date} \
+    --output_dir ${model_oss_root}
+    ' \
+    --data_source_uris=oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/external_table/::/mnt/sample/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_v2/occ/::/mnt/price_v2/ \
+    --thirdparty_libs="xgboost==3.1.2" \
+    --tags="CloneFromJobID=dlccuhngqs1we3e4" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-cpu-py311-ubuntu22.04 \
+    --worker_spec=ecs.r9i.12xlarge 

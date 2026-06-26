@@ -1,0 +1,40 @@
+dlc submit pytorchjob \
+    --name=xgboost_pred_${today_dt} \
+    --command='
+#!/bin/bash
+today_dt=${today_dt}
+p1d_dt=${p1d_dt}
+p2d_dt=${p2d_dt}
+
+p1d=${p1d}
+p2d=${p2d}
+
+echo $today_dt
+echo $p1d_dt
+echo $p2d_dt
+
+#今天(T)，读取昨天(T-1)训练的模型，模型训练日期至(T-2)，
+#预测今天生成的时间属于昨天的样本(T-1)，预测完结果保存在昨天(T-1)的目录，与使用模型相同路径
+#如，今天是23号，进入22号（模型生成日期）的模型文件夹，读取里面的模型，模型训练数据是到21号截止。
+#用22号的模型，预测22号的样本数据。（保持与生产一致）
+
+cd /mnt/data/3docc_xgb_train/${p1d_dt}
+ls -la
+
+pred_date=${p1d}
+pred_date_dt=${p1d_dt}
+python xgb_pred_v160423.py \
+    --data_root /mnt/sample/ads_pricing_sample_hotel_seq_feat_96h_cross72h_d_fg_oss \
+    --model_dir /mnt/data/3docc_xgb_train/${pred_date_dt}/models \
+    --train_start_date ${pred_date} \
+    --train_end_date ${pred_date} \
+    --output_dir /mnt/data/3docc_xgb_train/${pred_date_dt}/outputs
+    ' \
+    --data_source_uris=oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/external_table/::/mnt/sample/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_v2/occ/::/mnt/price_v2/ \
+    --thirdparty_libs="xgboost==3.1.2" \
+    --tags="CloneFromJobID=dlccuhngqs1we3e4" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-cpu-py311-ubuntu22.04 \
+    --worker_spec=ecs.r9i.12xlarge 

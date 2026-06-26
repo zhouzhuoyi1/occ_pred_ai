@@ -1,0 +1,72 @@
+dlc submit pytorchjob \
+    --name=chronos2_preder_${today_dt} \
+    --command='
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ========== 参数校验 ==========
+today_dt=${today_dt}
+yesterday_dt=${yesterday_dt}
+p1d=${p1d}
+p2d=${p2d}
+
+echo "today_dt=${today_dt}"
+echo "yesterday_dt=${yesterday_dt}"
+echo "p1d=${p1d}"
+echo "p2d=${p2d}"
+
+# ========== GPU / 显存 ==========
+export CUDA_VISIBLE_DEVICES=0
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export PYTORCH_ALLOC_CONF=expandable_segments:True
+
+# ========== 路径 ==========
+root_path="/mnt/data/3docc_chronos2_train_v0527/20260603"
+
+if [ ! -d "$root_path" ]; then
+  echo "ERROR: root_path not exists: $root_path" >&2
+  exit 1
+fi
+
+cd "$root_path"
+
+echo "PWD: $(pwd)"
+ls -la
+
+# ========== 通用预测函数 ==========
+predict() {
+  local hr_start=$1
+
+  echo ""
+  echo "===== PREDICT remain_hr_start=${hr_start} ====="
+  echo "start: $(date)"
+
+  python chronos2_finetune_v160527.py \
+    --train_end_date "2026-06-02" \
+    --val_start_date "${p1d}" \
+    --val_end_date "${p1d}" \
+    --remain_hr_start "${hr_start}" \
+    --hr_num 24 \
+    --only_pred 1 \
+    --data_root "/mnt/sample/dws_trd_pricing_otb_occ_1h_d_oss" 
+
+  echo "end: $(date)"
+}
+
+# ========== 串行执行（单 GPU 必须） ==========
+predict 72
+predict 48
+predict 24
+
+echo ""
+echo "All prediction finished successfully."
+
+' \
+    --data_source_uris=oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/,oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/external_table/::/mnt/sample/ \
+    --thirdparty_libs="transformers==4.57.6,chronos-forecasting==2.2.2" \
+    --tags="CloneFromJobID=dlc1pvybrebfm7kd" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-gpu-py311-cu129-ubuntu22.04 \
+    --worker_spec=ecs.gn6e-c12g1.3xlarge 

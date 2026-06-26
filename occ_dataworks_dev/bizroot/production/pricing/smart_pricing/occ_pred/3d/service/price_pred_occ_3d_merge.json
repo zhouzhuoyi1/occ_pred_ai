@@ -1,0 +1,3196 @@
+{
+  "features": [
+
+    {
+      "sequence_name": "real_1152_seq",
+      "sequence_column": "real_1152_seq",
+      "sequence_length": 1152,
+      "sequence_delim": ";",
+      "attribute_delim": "//",
+      "sequence_table": "item",
+      "sequence_pk": "user:real_1152_seq",
+      "features": [
+
+        {
+          "feature_name": "event_unix_time",
+          "feature_type": "slice_feature",
+          "value_type": "int32",
+          "expression": [
+            "item:event_unix_time"
+          ],
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "group": "real_1152_seq_feature",
+          "slice": ":",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_day_rt",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_day_rt",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "real_1152_seq_feature",
+          "stub_type": true
+        }
+      ],
+      "default_value": "0"
+    },
+    {
+      "sequence_name": "snap_1152_seq",
+      "sequence_column": "snap_1152_seq",
+      "sequence_length": 1152,
+      "sequence_delim": ";",
+      "attribute_delim": "//",
+      "sequence_table": "item",
+      "sequence_pk": "user:snap_1152_seq",
+      "features": [
+
+        {
+          "feature_name": "event_unix_time",
+          "feature_type": "slice_feature",
+          "value_type": "int32",
+          "expression": [
+            "item:event_unix_time"
+          ],
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "group": "snap_1152_seq_feature",
+          "slice": ":",
+          "stub_type": true
+        },
+        {
+          "feature_name": "room_count",
+          "feature_type": "raw_feature",
+          "value_type": "int32",
+          "expression": "item:room_count",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+
+        {
+          "feature_name": "base_price",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:base_price",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+
+        {
+          "feature_name": "exposure_uv",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:exposure_uv",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        },
+        {
+          "feature_name": "click_uv",
+          "feature_type": "raw_feature",
+          "value_type": "double",
+          "expression": "item:click_uv",
+          "combiner": "mean",
+          "need_prefix": false,
+          "value_dimension": 1,
+          "default_value": "-1024",
+          "group": "snap_1152_seq_feature",
+          "stub_type": true
+        }
+      ],
+      "default_value": "0"
+    },
+    {
+      "feature_name": "request_time",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:hour_time",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "real_time_temp",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:window_time",
+      "default_value": "0",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+    {
+      "feature_name": "real_time_temp_n5m",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_time_temp",
+        "const:-300"
+      ],
+      "output_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "real_time",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_time_temp_n5m"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "today_start_ts",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:day_time",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "3d_ago_start_ts_tmp",
+      "feature_type": "expr_feature",
+      "expression": "today_start_ts - 86400 * 3",
+      "variables": [
+        "feature:today_start_ts"
+      ],
+      "default_value": "1",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+    {
+      "feature_name": "3d_ago_start_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:3d_ago_start_ts_tmp"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_event_unix_time_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time"
+      ],
+      "stub_type": true,
+      "value_type": "int32"
+    },
+    {
+      "feature_name": "snap_event_unix_time_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_1152_seq__event_unix_time"
+      ],
+      "stub_type": true,
+      "value_type": "int32"
+    },
+    {
+      "feature_name": "room_day_rt_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_event_unix_time_seq",
+        "feature:real_1152_seq__room_day_rt",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_day_rt_seq_real",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_event_unix_time_seq",
+        "feature:real_1152_seq__room_day_rt",
+        "feature:3d_ago_start_ts",
+        "feature:real_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_count_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_event_unix_time_seq",
+        "feature:snap_1152_seq__room_count",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "room_count",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:room_count_seq"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_seq",
+      "feature_type": "expr_feature",
+      "expression": "room_day_rt_seq/room_count",
+      "value_type": "float",
+      "variables": [
+        "feature:room_day_rt_seq",
+        "feature:room_count"
+      ],
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_seq_real",
+      "feature_type": "expr_feature",
+      "expression": "room_day_rt_seq_real/room_count",
+      "value_type": "float",
+      "variables": [
+        "feature:room_day_rt_seq_real",
+        "feature:room_count"
+      ],
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_seq"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "otb_cur_htl_real",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:room_day_rt_seq_real"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_cur_htl_real",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_seq_real"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "exposure_uv_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_event_unix_time_seq",
+        "feature:snap_1152_seq__exposure_uv",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "click_uv_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:snap_event_unix_time_seq",
+        "feature:snap_1152_seq__click_uv",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+
+    {
+      "feature_name": "day_time",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:day_time",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "cur_remain_hour",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:remain_hour",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+
+
+    {
+      "feature_name": "predict_time_gap_tmp",
+      "feature_type": "expr_feature",
+      "expression": "-cur_remain_hour*3600",
+      "variables": [
+        "feature:cur_remain_hour"
+      ],
+      "default_value": "0",
+      "value_dimension": 1,
+      "value_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "predict_time_gap",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:predict_time_gap_tmp"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+    {
+      "feature_name": "predict_time",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:hour_time",
+        "feature:predict_time_gap"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+
+
+    {
+      "feature_name": "predict_remain_hour",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "const:0",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "window_time",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:window_time",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "hour_time",
+      "feature_type": "id_feature",
+      "value_type": "int32",
+      "expression": "item:hour_time",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "bizday",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:bizday",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "hotel_id",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:hotel_id",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "cityno",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:cityno",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "areano",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:areano",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "hotel_inner_grade_id",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:hotel_inner_grade_id",
+      "default_value": "0",
+      "value_dimension": 1
+    },
+
+
+
+    {
+      "feature_name": "batch_value_seq_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:batch_value_seq_ts_tmp",
+        "feature:3d_ago_start_ts",
+        "feature:request_time"
+      ],
+      "value_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "batch_value_seq_ts_4h",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:batch_value_seq_ts_tmp",
+        "feature:3d_ago_start_ts",
+        "feature:4h_ago_ts"
+      ],
+      "value_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "batch_value_seq_ts_8h",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:batch_value_seq_ts_tmp",
+        "feature:3d_ago_start_ts",
+        "feature:8h_ago_ts"
+      ],
+      "value_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "batch_value_seq_ts_12h",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:batch_value_seq_ts_tmp",
+        "feature:3d_ago_start_ts",
+        "feature:12h_ago_ts"
+      ],
+      "value_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "batch_value_seq_ts_24h",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:batch_value_seq_ts_tmp",
+        "feature:3d_ago_start_ts",
+        "feature:24h_ago_ts"
+      ],
+      "value_type": "int32",
+      "stub_type": true
+    },
+
+
+    {
+      "feature_name": "otb_cur_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:otb_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "otb_cur_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:otb_cur_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "tmp_4h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:window_time",
+        "const:14400"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+    {
+      "feature_name": "4h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:tmp_4h_ago_ts"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+    {
+      "feature_name": "otb_cur_htl_l3dtl4h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:otb_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:4h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "otb_cur_htl_l4h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:otb_cur_htl_l3dtl4h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_cur_htl_96h_list",
+      "feature_type": "expr_feature",
+      "expression": "otb_cur_htl_96h_list/room_count",
+      "value_type": "float",
+      "variables": [
+        "feature:otb_cur_htl_96h_list",
+        "feature:room_count"
+      ],
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:occ_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+
+    {
+      "feature_name": "occ_cur_htl_l3dtl4h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:occ_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:4h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_l4h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_cur_htl_l3dtl4h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_pickup_htl_l4h",
+      "feature_type": "expr_feature",
+      "expression": "occ_cur_htl-occ_cur_htl_l4h",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_cur_htl",
+        "feature:occ_cur_htl_l4h"
+      ],
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "roomcount_cur_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:roomcount_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "roomcount_cur_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:roomcount_cur_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "remain_hr_ts_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:remain_hr_ts_96h_seq"
+      ],
+      "value_type": "int",
+      "sequence_delim": ";",
+      "stub_type": true
+    },
+
+    {
+      "feature_name": "occ_dow_htl_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:occ_dow_htl_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_htl_l3dtl4h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:4h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_htl_l4h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_htl_l3dtl4h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_pickup_htl_l4h",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_htl-occ_dow_htl_l4h",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_htl",
+        "feature:occ_dow_htl_l4h"
+      ],
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "rt_mktprice_cur_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:rt_mktprice_cur_htl_basicroom_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_mktprice_cur_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl_l3dtl4h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:rt_mktprice_cur_htl_basicroom_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:4h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl_l4h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_mktprice_cur_htl_l3dtl4h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "mktprice_change_htl_l4h",
+      "feature_type": "expr_feature",
+      "expression": "rt_mktprice_cur_htl-rt_mktprice_cur_htl_l4h",
+      "value_type": "float",
+      "variables": [
+        "feature:rt_mktprice_cur_htl",
+        "feature:rt_mktprice_cur_htl_l4h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_dow_htl_basicroom_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:rt_mktprice_dow_htl_basicroom_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_dow_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:rt_mktprice_dow_htl_basicroom_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_dow_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_mktprice_dow_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "exp_uv_cur_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:exp_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_cur_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_cur_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_cur_htl_l3dtl4h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:exp_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:4h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_cur_htl_l4h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_cur_htl_l3dtl4h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_pickup_htl_l4h",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_cur_htl-exp_uv_cur_htl_l4h",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_cur_htl",
+        "feature:exp_uv_cur_htl_l4h"
+      ],
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "clk_uv_cur_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:clk_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_cur_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_cur_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_cur_htl_l3dtl4h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:clk_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:4h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_cur_htl_l4h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_cur_htl_l3dtl4h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_pickup_htl_l4h",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_cur_htl-clk_uv_cur_htl_l4h",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_cur_htl",
+        "feature:clk_uv_cur_htl_l4h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_htl_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:exp_uv_l3dtr_dow_htl_hr_sum_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:exp_uv_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_dow_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_htl_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:clk_uv_l3dtr_dow_htl_hr_sum_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:clk_uv_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_dow_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_ord_prob_htl_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:exp_uv_ord_prob_l3dtr_dow_htl_hr_sum_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_ord_prob_dow_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:exp_uv_dow_ord_prob_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_ord_prob_dow_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_ord_prob_dow_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_ord_prob_htl_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:clk_uv_ord_prob_l3dtr_dow_htl_hr_sum_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_ord_prob_dow_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:clk_uv_dow_ord_prob_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_ord_prob_dow_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_ord_prob_dow_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_city_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:occ_dow_city_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_city_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_city_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_city",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_city_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_area_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:occ_dow_area_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_area_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_area_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_area",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_area_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_city_brandlevel_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:occ_dow_city_brandlevel_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_city_brandlevel_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_city_brandlevel_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_city_brandlevel",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_city_brandlevel_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_area_brandlevel_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:occ_dow_area_brandlevel_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_area_brandlevel_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_area_brandlevel_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_area_brandlevel",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_area_brandlevel_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_dow_city_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:rt_mktprice_dow_city_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_dow_city_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:rt_mktprice_dow_city_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_dow_city",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_mktprice_dow_city_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_dow_area_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:rt_mktprice_dow_area_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_dow_area_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:rt_mktprice_dow_area_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_dow_area",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_mktprice_dow_area_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_city_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:exp_uv_l3dtr_dow_htl_hr_sum_city_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_city_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:exp_uv_dow_city_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_city",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_dow_city_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_city_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:clk_uv_l3dtr_dow_htl_hr_sum_city_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_city_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:clk_uv_dow_city_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_city",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_dow_city_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_area_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:exp_uv_l3dtr_dow_htl_hr_sum_area_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_area_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:exp_uv_dow_area_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_area",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_dow_area_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_area_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:clk_uv_l3dtr_dow_htl_hr_sum_area_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_area_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:clk_uv_dow_area_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_area",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_dow_area_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_city_brandlevel_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:exp_uv_l3dtr_dow_htl_hr_sum_city_brandlevel_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_city_brandlevel_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:exp_uv_dow_city_brandlevel_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_city_brandlevel",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_dow_city_brandlevel_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_city_brandlevel_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:clk_uv_l3dtr_dow_htl_hr_sum_city_brandlevel_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_city_brandlevel_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:clk_uv_dow_city_brandlevel_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_city_brandlevel",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_dow_city_brandlevel_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_area_brandlevel_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:exp_uv_l3dtr_dow_htl_hr_sum_area_brandlevel_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_area_brandlevel_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:exp_uv_dow_area_brandlevel_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_dow_area_brandlevel",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_dow_area_brandlevel_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_area_brandlevel_96h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "StrToListOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "item:clk_uv_l3dtr_dow_htl_hr_sum_area_brandlevel_96h_seq"
+      ],
+      "value_type": "float",
+      "sequence_delim": ";",
+      "default_value": "",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_area_brandlevel_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:clk_uv_dow_area_brandlevel_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_dow_area_brandlevel",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_dow_area_brandlevel_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_label_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:occ_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:predict_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_label_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_label_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_pickup_label_htl",
+      "feature_type": "expr_feature",
+      "expression": "occ_label_htl-occ_cur_htl",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_label_htl",
+        "feature:occ_cur_htl"
+      ],
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "occ_dow_cur_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:window_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_cur_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_cur_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_pred_htl_l3dtr_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:predict_time"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_pred_htl",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_pred_htl_l3dtr_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "occ_dow_pickup_cur2pred_htl",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_pred_htl-occ_dow_cur_htl",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_pred_htl",
+        "feature:occ_dow_cur_htl"
+      ],
+      "value_dimension": 1
+    },
+
+
+    {
+      "feature_name": "tmp_8h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:window_time",
+        "const:28800"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+    {
+      "feature_name": "8h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:tmp_8h_ago_ts"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+    {
+      "feature_name": "tmp_12h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:window_time",
+        "const:43200"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+    {
+      "feature_name": "12h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:tmp_12h_ago_ts"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+    {
+      "feature_name": "tmp_24h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampDiffOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:window_time",
+        "const:86400"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+    {
+      "feature_name": "24h_ago_ts",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:tmp_24h_ago_ts"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": false
+    },
+    {
+      "feature_name": "otb_cur_htl_l3dtl8h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:otb_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:8h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "otb_cur_htl_l8h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:otb_cur_htl_l3dtl8h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "otb_cur_htl_l3dtl12h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:otb_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:12h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "otb_cur_htl_l12h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:otb_cur_htl_l3dtl12h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "otb_cur_htl_l3dtl24h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:otb_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:24h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "otb_cur_htl_l24h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:otb_cur_htl_l3dtl24h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_cur_htl_l3dtl8h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:occ_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:8h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_l8h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_cur_htl_l3dtl8h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_cur_htl_l3dtl12h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:occ_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:12h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_l12h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_cur_htl_l3dtl12h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_cur_htl_l3dtl24h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:real_1152_seq__event_unix_time",
+        "feature:occ_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:24h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_cur_htl_l24h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_cur_htl_l3dtl24h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_cur_htl_l3dtl8h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:clk_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:8h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_cur_htl_l8h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_cur_htl_l3dtl8h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_cur_htl_l3dtl12h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:clk_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:12h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_cur_htl_l12h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_cur_htl_l3dtl12h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_cur_htl_l3dtl24h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:clk_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:24h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_uv_cur_htl_l24h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:clk_uv_cur_htl_l3dtl24h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_cur_htl_l3dtl8h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:exp_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:8h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_cur_htl_l8h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_cur_htl_l3dtl8h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_cur_htl_l3dtl12h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:exp_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:12h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_cur_htl_l12h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_cur_htl_l3dtl12h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_cur_htl_l3dtl24h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:exp_uv_cur_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:24h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_cur_htl_l24h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:exp_uv_cur_htl_l3dtl24h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl_l3dtl8h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:rt_mktprice_cur_htl_basicroom_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:8h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl_l3dtl12h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:rt_mktprice_cur_htl_basicroom_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:12h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl_l3dtl24h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:bizday_timestamp_list",
+        "feature:rt_mktprice_cur_htl_basicroom_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:24h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl_l8h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_mktprice_cur_htl_l3dtl8h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl_l12h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_mktprice_cur_htl_l3dtl12h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_cur_htl_l24h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:rt_mktprice_cur_htl_l3dtl24h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_htl_l3dtl8h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:8h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_htl_l8h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_htl_l3dtl8h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_htl_l3dtl12h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:12h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_htl_l12h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_htl_l3dtl12h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_htl_l3dtl24h_list",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:remain_hr_ts_96h_list",
+        "feature:occ_dow_htl_96h_list",
+        "feature:3d_ago_start_ts",
+        "feature:24h_ago_ts"
+      ],
+      "value_type": "float",
+      "stub_type": true
+    },
+    {
+      "feature_name": "occ_dow_htl_l24h",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:occ_dow_htl_l3dtl24h_list"
+      ],
+      "value_type": "float",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_pickup_htl_l8h",
+      "feature_type": "expr_feature",
+      "expression": "occ_cur_htl-occ_cur_htl_l8h",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_cur_htl",
+        "feature:occ_cur_htl_l8h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_pickup_htl_l12h",
+      "feature_type": "expr_feature",
+      "expression": "occ_cur_htl-occ_cur_htl_l12h",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_cur_htl",
+        "feature:occ_cur_htl_l12h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_pickup_htl_l24h",
+      "feature_type": "expr_feature",
+      "expression": "occ_cur_htl-occ_cur_htl_l24h",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_cur_htl",
+        "feature:occ_cur_htl_l24h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_pickup_htl_l8h",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_cur_htl-clk_uv_cur_htl_l8h",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_cur_htl",
+        "feature:clk_uv_cur_htl_l8h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_pickup_htl_l12h",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_cur_htl-clk_uv_cur_htl_l12h",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_cur_htl",
+        "feature:clk_uv_cur_htl_l12h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_pickup_htl_l24h",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_cur_htl-clk_uv_cur_htl_l24h",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_cur_htl",
+        "feature:clk_uv_cur_htl_l24h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_pickup_htl_l8h",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_cur_htl-exp_uv_cur_htl_l8h",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_cur_htl",
+        "feature:exp_uv_cur_htl_l8h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_pickup_htl_l12h",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_cur_htl-exp_uv_cur_htl_l12h",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_cur_htl",
+        "feature:exp_uv_cur_htl_l12h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_pickup_htl_l24h",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_cur_htl-exp_uv_cur_htl_l24h",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_cur_htl",
+        "feature:exp_uv_cur_htl_l24h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "mktprice_change_htl_l8h",
+      "feature_type": "expr_feature",
+      "expression": "rt_mktprice_cur_htl-rt_mktprice_cur_htl_l8h",
+      "value_type": "float",
+      "variables": [
+        "feature:rt_mktprice_cur_htl",
+        "feature:rt_mktprice_cur_htl_l8h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "mktprice_change_htl_l12h",
+      "feature_type": "expr_feature",
+      "expression": "rt_mktprice_cur_htl-rt_mktprice_cur_htl_l12h",
+      "value_type": "float",
+      "variables": [
+        "feature:rt_mktprice_cur_htl",
+        "feature:rt_mktprice_cur_htl_l12h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "mktprice_change_htl_l24h",
+      "feature_type": "expr_feature",
+      "expression": "rt_mktprice_cur_htl-rt_mktprice_cur_htl_l24h",
+      "value_type": "float",
+      "variables": [
+        "feature:rt_mktprice_cur_htl",
+        "feature:rt_mktprice_cur_htl_l24h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_pickup_htl_l8h",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_htl-occ_dow_htl_l8h",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_htl",
+        "feature:occ_dow_htl_l8h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_pickup_htl_l12h",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_htl-occ_dow_htl_l12h",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_htl",
+        "feature:occ_dow_htl_l12h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_pickup_htl_l24h",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_htl-occ_dow_htl_l24h",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_htl",
+        "feature:occ_dow_htl_l24h"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_cur_vs_dow_htl_ratio",
+      "feature_type": "expr_feature",
+      "expression": "occ_cur_htl/(occ_dow_htl+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_cur_htl",
+        "feature:occ_dow_htl"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_cur_vs_dow_htl_diff",
+      "feature_type": "expr_feature",
+      "expression": "occ_cur_htl-occ_dow_htl",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_cur_htl",
+        "feature:occ_dow_htl"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_cur_vs_dow_htl_ratio",
+      "feature_type": "expr_feature",
+      "expression": "rt_mktprice_cur_htl/(rt_mktprice_dow_htl+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:rt_mktprice_cur_htl",
+        "feature:rt_mktprice_dow_htl"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_cur_vs_dow_htl_diff",
+      "feature_type": "expr_feature",
+      "expression": "rt_mktprice_cur_htl-rt_mktprice_dow_htl",
+      "value_type": "float",
+      "variables": [
+        "feature:rt_mktprice_cur_htl",
+        "feature:rt_mktprice_dow_htl"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_cur_vs_dow_htl_ratio",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_cur_htl/(exp_uv_dow_htl+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_cur_htl",
+        "feature:exp_uv_dow_htl"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_cur_vs_dow_htl_diff",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_cur_htl-exp_uv_dow_htl",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_cur_htl",
+        "feature:exp_uv_dow_htl"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_cur_vs_dow_htl_ratio",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_cur_htl/(clk_uv_dow_htl+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_cur_htl",
+        "feature:clk_uv_dow_htl"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_cur_vs_dow_htl_diff",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_cur_htl-clk_uv_dow_htl",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_cur_htl",
+        "feature:clk_uv_dow_htl"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_htl_vs_area_ratio",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_htl/(occ_dow_area+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_htl",
+        "feature:occ_dow_area"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_htl_vs_city_ratio",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_htl/(occ_dow_city+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_htl",
+        "feature:occ_dow_city"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_htl_vs_area_brandlevel_ratio",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_htl/(occ_dow_area_brandlevel+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_htl",
+        "feature:occ_dow_area_brandlevel"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_dow_htl_vs_city_brandlevel_ratio",
+      "feature_type": "expr_feature",
+      "expression": "occ_dow_htl/(occ_dow_city_brandlevel+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:occ_dow_htl",
+        "feature:occ_dow_city_brandlevel"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_dow_htl_vs_area_ratio",
+      "feature_type": "expr_feature",
+      "expression": "rt_mktprice_dow_htl/(rt_mktprice_dow_area+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:rt_mktprice_dow_htl",
+        "feature:rt_mktprice_dow_area"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "rt_mktprice_dow_htl_vs_city_ratio",
+      "feature_type": "expr_feature",
+      "expression": "rt_mktprice_dow_htl/(rt_mktprice_dow_city+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:rt_mktprice_dow_htl",
+        "feature:rt_mktprice_dow_city"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_htl_vs_area_ratio",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_dow_htl/(exp_uv_dow_area+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_dow_htl",
+        "feature:exp_uv_dow_area"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_htl_vs_city_ratio",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_dow_htl/(exp_uv_dow_city+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_dow_htl",
+        "feature:exp_uv_dow_city"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_htl_vs_area_brandlevel_ratio",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_dow_htl/(exp_uv_dow_area_brandlevel+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_dow_htl",
+        "feature:exp_uv_dow_area_brandlevel"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "exp_uv_dow_htl_vs_city_brandlevel_ratio",
+      "feature_type": "expr_feature",
+      "expression": "exp_uv_dow_htl/(exp_uv_dow_city_brandlevel+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:exp_uv_dow_htl",
+        "feature:exp_uv_dow_city_brandlevel"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_htl_vs_area_ratio",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_dow_htl/(clk_uv_dow_area+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_dow_htl",
+        "feature:clk_uv_dow_area"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_htl_vs_city_ratio",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_dow_htl/(clk_uv_dow_city+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_dow_htl",
+        "feature:clk_uv_dow_city"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_htl_vs_area_brandlevel_ratio",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_dow_htl/(clk_uv_dow_area_brandlevel+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_dow_htl",
+        "feature:clk_uv_dow_area_brandlevel"
+      ],
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "clk_uv_dow_htl_vs_city_brandlevel_ratio",
+      "feature_type": "expr_feature",
+      "expression": "clk_uv_dow_htl/(clk_uv_dow_city_brandlevel+0.0001)",
+      "value_type": "float",
+      "variables": [
+        "feature:clk_uv_dow_htl",
+        "feature:clk_uv_dow_city_brandlevel"
+      ],
+      "value_dimension": 1
+    },
+
+    {
+      "feature_name": "batch_value_seq_ts_diff_tmp",
+      "feature_type": "expr_feature",
+      "expression": "batch_value_seq_ts + 86400 * 4 - today_start_ts",
+      "value_type": "float",
+      "variables": [
+        "feature:batch_value_seq_ts",
+        "feature:today_start_ts"
+      ],
+      "default_value": "1",
+      "stub_type": true
+    },
+    {
+      "feature_name": "batch_value_seq_ts_diff",
+      "feature_type": "custom_feature",
+      "operator_name": "TypeConvertOp",
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:batch_value_seq_ts_diff_tmp"
+      ],
+      "value_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "batch_value_seq_ts_mod",
+      "feature_type": "expr_feature",
+      "expression": "batch_value_seq_ts_diff%3600",
+      "value_type": "float",
+      "variables": [
+        "feature:batch_value_seq_ts_diff"
+      ],
+      "default_value": "1",
+      "stub_type": true
+    },
+    {
+      "feature_name": "batch_value_seq_ts_hour_mask",
+      "feature_type": "expr_feature",
+      "expression": "batch_value_seq_ts_mod == 0",
+      "variables": [
+        "feature:batch_value_seq_ts_mod"
+      ],
+      "default_value": "1",
+      "stub_type": true
+    },
+
+    {
+      "feature_name": "batch_value_hour_ts_seq",
+      "feature_type": "bool_mask_feature",
+      "value_type": "int32",
+      "expression": [
+        "feature:batch_value_seq_ts",
+        "feature:batch_value_seq_ts_hour_mask"
+      ],
+      "separator": ";",
+      "stub_type": true
+    },
+
+    {
+      "feature_name": "batch_value_hour_ts_cur",
+      "feature_type": "custom_feature",
+      "operator_name": "ListSubOp",
+      "start": 0,
+      "end": 0,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:batch_value_hour_ts_seq"
+      ],
+      "value_type": "int32",
+      "value_dimension": 1,
+      "stub_type": true
+    },
+
+    {
+      "feature_name": "tmp_exp_cnt_dist_hotel_hour_seq",
+      "feature_type": "bool_mask_feature",
+      "value_type": "int32",
+      "expression": [
+        "feature:exposure_uv_seq",
+        "feature:batch_value_seq_ts_hour_mask"
+      ],
+      "separator": ";",
+      "stub_type": true
+    },
+    {
+      "feature_name": "tmp_clk_cnt_dist_hotel_hour_seq",
+      "feature_type": "bool_mask_feature",
+      "value_type": "int32",
+      "expression": [
+        "feature:click_uv_seq",
+        "feature:batch_value_seq_ts_hour_mask"
+      ],
+      "separator": ";",
+      "stub_type": true
+    },
+
+
+    {
+      "feature_name": "exp_cnt_dist_hotel_hour_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:batch_value_hour_ts_seq",
+        "feature:tmp_exp_cnt_dist_hotel_hour_seq",
+        "feature:3d_ago_start_ts",
+        "feature:batch_value_hour_ts_cur"
+      ],
+      "value_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "clk_cnt_dist_hotel_hour_seq",
+      "feature_type": "custom_feature",
+      "operator_name": "TimestampFilterOp",
+      "left_closed": 1,
+      "right_closed": 1,
+      "operator_lib_file": "/mnt/data/so/libaliyun_op.so",
+      "expression": [
+        "feature:batch_value_hour_ts_seq",
+        "feature:tmp_clk_cnt_dist_hotel_hour_seq",
+        "feature:3d_ago_start_ts",
+        "feature:batch_value_hour_ts_cur"
+      ],
+      "value_type": "int32",
+      "stub_type": true
+    },
+    {
+      "feature_name": "exp_uv_l3dtr_htl_hr_sum",
+      "feature_type": "expr_feature",
+      "expression": "reduce_sum(exp_cnt_dist_hotel_hour_seq)",
+      "value_type": "float",
+      "value_dimension": 1,
+      "variables": [
+        "feature:exp_cnt_dist_hotel_hour_seq"
+      ],
+      "default_value": "0"
+    },
+    {
+      "feature_name": "clk_uv_l3dtr_htl_hr_sum",
+      "feature_type": "expr_feature",
+      "expression": "reduce_sum(clk_cnt_dist_hotel_hour_seq)",
+      "value_type": "float",
+      "value_dimension": 1,
+      "variables": [
+        "feature:clk_cnt_dist_hotel_hour_seq"
+      ],
+      "default_value": "0"
+    },
+
+    {
+      "feature_name": "occ_dow_htl_96h_seq",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:occ_dow_htl_96h_seq",
+      "default_value": "",
+      "value_dimension": 1
+    },
+
+
+
+    {
+      "feature_name": "occ_cur_htl_seq",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:occ_cur_htl_seq",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "roomcount_cur_htl_seq",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:roomcount_cur_htl_seq",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "otb_cur_htl_seq",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:otb_cur_htl_seq",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "occ_htl_seq",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:occ_htl_seq",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "roomcount_htl_seq",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:roomcount_htl_seq",
+      "default_value": "",
+      "value_dimension": 1
+    },
+    {
+      "feature_name": "otb_htl_seq",
+      "feature_type": "id_feature",
+      "value_type": "String",
+      "expression": "item:otb_htl_seq",
+      "default_value": "",
+      "value_dimension": 1
+    }
+  ],
+  "input_alias": {
+    "bizday_timestamp_list": "snap_1152_seq__event_unix_time",
+    "rt_mktprice_cur_htl_basicroom_96h_list": "snap_1152_seq__base_price",
+    "roomcount_cur_htl_96h_list": "snap_1152_seq__room_count",
+    "exp_uv_cur_htl_96h_list": "snap_1152_seq__exposure_uv",
+    "clk_uv_cur_htl_96h_list": "snap_1152_seq__click_uv",
+    "batch_value_seq_ts_tmp": "snap_event_unix_time_seq",
+    "real_time_seq_ts_tmp": "rt_event_unix_time_seq",
+    "otb_cur_htl_96h_list": "real_1152_seq__room_day_rt"
+  }
+}

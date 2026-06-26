@@ -1,0 +1,60 @@
+dlc submit pytorchjob \
+    --name=chronos2_preder_${today_dt} \
+    --command='
+today_dt=${today_dt}
+yesterday_dt=${yesterday_dt}
+p1d=${p1d}
+p2d=${p2d}
+
+echo $today_dt
+echo $yesterday_dt
+echo $p1d
+echo $p2d
+
+# 设置环境变量
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export PYTORCH_ALLOC_CONF=expandable_segments:True
+
+cd /mnt/data/3docc_chronos2_train/${yesterday_dt}
+
+ls -la
+
+# 启动三个并发的训练任务并捕获它们的进程ID
+python chronos2_finetune_v3.py  \
+--train_end_date ${p2d} \
+--val_start_date ${p1d} \
+--val_end_date ${p1d} \
+--remain_hr_start 72 \
+--hr_num 24 \
+--only_pred 1 \
+--data_root "/mnt/sample/dws_trd_pricing_otb_occ_1h_d_oss"
+
+python chronos2_finetune_v3.py  \
+--train_end_date ${p2d} \
+--val_start_date ${p1d} \
+--val_end_date ${p1d} \
+--org_model chronos2_org \
+--remain_hr_start 48 \
+--hr_num 24 \
+--only_pred 1 \
+--data_root "/mnt/sample/dws_trd_pricing_otb_occ_1h_d_oss"
+
+python chronos2_finetune_v3.py  \
+--train_end_date ${p2d} \
+--val_start_date ${p1d} \
+--val_end_date ${p1d} \
+--org_model chronos2_org \
+--remain_hr_start 24 \
+--hr_num 24 \
+--only_pred 1 \
+--data_root "/mnt/sample/dws_trd_pricing_otb_occ_1h_d_oss"
+
+' \
+    --data_source_uris=oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/,oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/external_table/::/mnt/sample/ \
+    --thirdparty_libs="transformers==4.57.6,chronos-forecasting==2.2.2" \
+    --tags="CloneFromJobID=dlc1pvybrebfm7kd" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-gpu-py311-cu129-ubuntu22.04 \
+    --worker_spec=ecs.gn6e-c12g1.3xlarge 

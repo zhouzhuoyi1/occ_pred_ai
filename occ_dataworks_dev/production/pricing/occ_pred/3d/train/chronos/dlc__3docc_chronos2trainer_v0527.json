@@ -1,0 +1,90 @@
+dlc submit pytorchjob \
+    --name=chronos2_trainer_v0527_${today_dt} \
+    --command='
+#!/usr/bin/env bash
+set -euo pipefail
+
+# ========== 参数校验 ==========
+today_dt=${today_dt}
+p1d=${p1d}
+
+: "${today_dt:?missing today_dt}"
+: "${p1d:?missing p1d}"
+
+echo "today_dt=${today_dt}"
+echo "p1d=${p1d}"
+
+# ========== GPU / 显存 ==========
+export CUDA_VISIBLE_DEVICES=0
+export TF_FORCE_GPU_ALLOW_GROWTH=true
+export PYTORCH_ALLOC_CONF=expandable_segments:True
+
+# ========== 路径 ==========
+root_path="/mnt/data/3docc_chronos2_train_v0527/${today_dt}"
+dst="/mnt/price_v3/model/chronos/${today_dt}"
+
+if [ ! -d "$root_path" ]; then
+  echo "ERROR: root_path not exists: $root_path"
+  exit 1
+fi
+
+cd "$root_path"
+pwd
+ls -la
+
+# ========== 通用训练函数 ==========
+train() {
+  local hr_start=$1
+
+  echo ""
+  echo "===== TRAIN remain_hr_start=${hr_start} ====="
+  echo "start: $(date)"
+
+  python chronos2_finetune_v160527.py \
+    --train_end_date "${p1d}" \
+    --org_model chronos2_org \
+    --remain_hr_start "${hr_start}" \
+    --hr_num 24 \
+    --only_train 1 \
+    --data_root "/mnt/sample/dws_trd_pricing_otb_occ_1h_d_oss"
+
+  echo "end: $(date)"
+}
+
+# ========== 串行训练（单 GPU 安全） ==========
+train 72
+train 48
+train 24
+
+echo ""
+echo "All training finished."
+
+# ========== 拷贝模型 ==========
+src="${root_path}/outputs_holiday_dev"
+
+if [ ! -d "$src" ]; then
+  echo "ERROR: outputs directory not found: $src" >&2
+  exit 1
+fi
+
+if [ -z "$(ls -A "$src")" ]; then
+  echo "ERROR: outputs directory is empty: $src" >&2
+  exit 1
+fi
+
+mkdir -p "$dst"
+cp -r "$src"/ "$dst"/
+echo "Model copied to $dst"
+
+echo "DONE"
+' \
+    --data_source_uris=oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/,oss://${workspace.algo_bucket}.oss-cn-shanghai-internal.aliyuncs.com/price_v3/occ/::/mnt/price_v3/,oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/external_table/::/mnt/sample/ \
+    --thirdparty_libs="transformers==4.57.6,chronos-forecasting==2.2.2" \
+    --tags="CloneFromJobID=dlc1pvybrebfm7kd" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-gpu-py311-cu129-ubuntu22.04 \
+    --worker_spec=ecs.gn6e-c12g1.3xlarge 
+
+

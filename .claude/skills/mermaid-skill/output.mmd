@@ -1,0 +1,22 @@
+flowchart TD
+    START([🎯 开始]) ==> A["1. 制定方案"]
+    A ==> B["2. 开发环境<br/>代码开发"]
+    B ==> C["3. dev环境<br/>部署上线"]
+    C ==> D["4. dev环境<br/>验证与修复"]
+    D ==> E{"验证通过?"}
+    E -->|否| B
+    E ==>|是| F["5. online环境<br/>部署上线"]
+    F ==> G["6. online环境<br/>效果回收"]
+    G ==> H{"效果达标?"}
+    H -->|否| A
+    H ==>|是| I["7. 灰度"]
+    I ==> J["8. 正式上线 🎉"]
+    J ==> END([结束])
+
+    classDef startEnd fill:#6366f1,color:#fff,stroke:#4f46e5,stroke-width:2px
+    classDef step fill:#f8fafc,color:#1e293b,stroke:#cbd5e1,stroke-width:1px
+    classDef decision fill:#fbbf24,color:#1e293b,stroke:#f59e0b,stroke-width:2px
+
+    class START,END startEnd
+    class A,B,C,D,F,G,I,J step
+    class E,H decision

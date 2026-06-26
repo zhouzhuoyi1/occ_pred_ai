@@ -1,0 +1,14 @@
+{
+  "name": "config.yaml",
+  "path": "bizroot/production/pricing/smart_pricing/occ_pred/hotel/predict_hotel_occ_train_v1/config.yaml",
+  "resourceId": "8728801348484732115",
+  "ossKey": "system_dw_uad/unknown/ide/720315458396768/208949265170682922/20260616093410_fe4f7199fe7942ca87dff4f32e91626c/config.yaml",
+  "fileSize": 555,
+  "datasource": {
+    "name": "algo_workspace_stand",
+    "type": "odps"
+  },
+  "type": "FILE",
+  "sourceType": "LOCAL",
+  "note": "正文存于 DataWorks 内部 OSS (system_dw_uad)，当前 AK 无权读取。需主账号或有权限的 AK 通过 OSS GetObject 下载 ossKey 指向的对象。"
+}

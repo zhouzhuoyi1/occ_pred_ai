@@ -1,0 +1,28 @@
+dlc submit pytorchjob \
+    --name=chronos2_preder_2table_clone \
+    --command='
+today_dt=20260420
+yesterday_dt=20260419
+p1d=2026-04-19
+p2d=2026-04-18
+echo $today_dt
+echo $yesterday_dt
+echo $p1d
+echo $p2d
+# 设置环境变量
+export access_id="${workspace.oss_access_id}"
+export access_key="${workspace.oss_access_key}"
+
+cd /mnt/data/3docc_chronos2_train/${yesterday_dt}
+
+python ads_pricing_hotel_feat_chronos_pred_result_d.py \
+--directory_path outputs/pred/ \
+--table_name algo_workspace_dev.ads_pricing_hotel_feat_chronos_pred_result_d' \
+    --data_source_uris=oss://hz-algo-bucket-dev.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/ \
+    --thirdparty_libs="pyodps==0.12.4.1" \
+    --tags="Caller=DATAWORKS#vs_code_ide,CloneFromJobID=dlc16djpqimmslhn,PipelineId=dlc__3docc_chronos2preder#-#-#T3_08596653466" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-gpu-py311-cu129-ubuntu22.04 \
+    --worker_spec=ecs.g6.large 

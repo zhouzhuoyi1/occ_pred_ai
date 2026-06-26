@@ -1,0 +1,14 @@
+{
+  "name": "v003_fg_config_clear.json",
+  "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/fg_dev/v003_fg_config_clear.json",
+  "resourceId": "8364418404211571602",
+  "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260414182633_20ee91c57cb64455a36514c1512b1d7e.json",
+  "fileSize": 83829,
+  "datasource": {
+    "name": "algo_workspace_stand",
+    "type": "odps"
+  },
+  "type": "FILE",
+  "sourceType": "LOCAL",
+  "note": "正文存于 DataWorks 内部 OSS (system_dw_uad)，当前 AK 无权读取。需主账号或有权限的 AK 通过 OSS GetObject 下载 ossKey 指向的对象。"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "xgb_compare_v160427.py",
+  "path": "bizroot/production/pricing/smart_pricing/occ_pred/3d/train/xgb/xgb_compare_v160427.py",
+  "resourceId": "8151855289570212077",
+  "ossKey": "system_dw_uad/unknown/ide/720315458396768/209427065505532985/20260427111451_31307b7f1067476fb01f20943d4510da.py",
+  "fileSize": 30393,
+  "datasource": {
+    "name": "algo_workspace_stand",
+    "type": "odps"
+  },
+  "type": "PYTHON",
+  "sourceType": "LOCAL",
+  "note": "正文存于 DataWorks 内部 OSS (system_dw_uad)，当前 AK 无权读取。需主账号或有权限的 AK 通过 OSS GetObject 下载 ossKey 指向的对象。"
+}

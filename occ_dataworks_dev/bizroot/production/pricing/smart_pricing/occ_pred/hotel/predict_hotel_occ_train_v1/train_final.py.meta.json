@@ -1,0 +1,14 @@
+{
+  "name": "train_final.py",
+  "path": "bizroot/production/pricing/smart_pricing/occ_pred/hotel/predict_hotel_occ_train_v1/train_final.py",
+  "resourceId": "5527395278667991675",
+  "ossKey": "system_dw_uad/unknown/ide/720315458396768/208949265170682922/20260616093339_4fdaa2f216cc4ef2a89e3fa8ec2540c0/train_final.py",
+  "fileSize": 5607,
+  "datasource": {
+    "name": "algo_workspace_stand",
+    "type": "odps"
+  },
+  "type": "FILE",
+  "sourceType": "LOCAL",
+  "note": "正文存于 DataWorks 内部 OSS (system_dw_uad)，当前 AK 无权读取。需主账号或有权限的 AK 通过 OSS GetObject 下载 ossKey 指向的对象。"
+}

@@ -1,0 +1,13 @@
+dlc submit pytorchjob \
+    --name=cp_model \
+    --command='
+    cp -r /mnt/data/3docc_chronos2_train/${today_dt}/outputs/ /mnt/price_v2/model/chronos/${today_dt}/
+    cp -r /mnt/data/3docc_chronos2_train/${today_dt}/outputs/ /mnt/price_v2_dev/model/chronos/${today_dt}/
+    ' \
+    --data_source_uris=oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/price_occ/3docc/::/mnt/data/,oss://hz-algo-bucket.oss-cn-shanghai-internal.aliyuncs.com/price_v2/occ/::/mnt/price_v2/,oss://hz-algo-bucket-dev.oss-cn-shanghai-internal.aliyuncs.com/price_v2/occ/::/mnt/price_v2_dev/ \
+    --tags="Caller=DATAWORKS#vs_code_ide,CloneFromJobID=dlc1t80lca75xp7k,PipelineId=dlc__3docc_chronos2trainer#-#-#T3_08573507777" \
+    --workspace_id=939205 \
+    --priority=1 \
+    --workers=1 \
+    --worker_image=dsw-registry-vpc.cn-shanghai.cr.aliyuncs.com/pai/torcheasyrec:1.1.0-pytorch2.10.0-gpu-py311-cu129-ubuntu22.04 \
+    --worker_spec=ecs.c6.large 

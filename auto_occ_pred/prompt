@@ -1,0 +1,51 @@
+帮我分析 occ_pred_tft_v2_1 上线效果，同比对比 v2，日期6/11-6/15,营业日为6/12-6/16，省份为上海。
+对比指标为mae、pr，分别在两个代码中实现。
+**对齐酒店对比。
+
+occ_pred_tft_v2_1的筛选条件为
+AND `model` = 'occ_pred_tft_v2_1'
+AND request_id like '%prod_20260603_test%'
+AND MINUTE(FROM_UNIXTIME(request_time)) <= 8
+AND mm = '00'
+** AND request_id like '%prod_20260603_test%'表示空跑v2_1版本的数据。约600家上海的酒店
+
+occ_pred_tft_v2的筛选条件为
+AND module = 'predict'
+AND `model` = 'occ_pred_tft_v2'
+AND request_id RLIKE '^(prod_[0-9]{8}_)?[0-9]+$'
+AND MINUTE(FROM_UNIXTIME(request_time)) <= 8
+AND mm = '00'
+
+
+
+
+帮我分析 occ_pred_tft_v2_1 上线效果，环比对比v2，省份为上海。
+用 occ_pred_tft_v2_1的酒店，日期6/11-6/15,营业日为6/12-6/16，
+对比相同酒店在occ_pred_tft_v2的表现，日期6/04-6/08,营业日为6/05-6/09，
+
+用剩余的occ_pred_tft_v2的酒店，日期6/11-6/15,营业日为6/12-6/16，
+对比相同酒店在occ_pred_tft_v2的表现，日期6/04-6/08,营业日为6/05-6/09，
+
+两个环比分别对比，从而凸显出occ_pred_tft_v2_1的效果
+
+对比指标为mae、pr，分别在两个代码中实现。
+
+
+occ_pred_tft_v2_1的筛选条件为
+AND `model` = 'occ_pred_tft_v2_1'
+AND request_id like '%prod_20260603%'
+AND MINUTE(FROM_UNIXTIME(request_time)) <= 8
+AND mm = '00'
+** AND request_id like '%prod_20260603%'表示线上真实的v2_1版本的数据。约100家上海的酒店
+
+
+occ_pred_tft_v2的筛选条件为
+AND module = 'predict'
+AND `model` = 'occ_pred_tft_v2'
+AND request_id RLIKE '^(prod_[0-9]{8}_)?[0-9]+$'
+AND MINUTE(FROM_UNIXTIME(request_time)) <= 8
+AND mm = '00'
+
+
+
+
